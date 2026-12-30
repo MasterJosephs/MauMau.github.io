@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Sample — LeadsGuild</title><style>body{margin:0;font-family:Arial,sans-serif;background:#f6f8fb;color:#14213d}main{max-width:680px;margin:40px auto;background:#fff;padding:34px;border-radius:18px;box-shadow:0 8px 28px #14213d18}label{display:block;font-weight:700;margin:16px 0 6px}input,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}button{margin-top:24px;width:100%;background:#fca311;border:0;padding:16px;border-radius:999px;font-size:19px;font-weight:900;cursor:pointer}.note{color:#475569;line-height:1.5}.hp{position:absolute;left:-9999px}</style></head><body><main>
+<h1>Request your free sample</h1><p class="note">Tell us your market and we’ll prepare a fresh local sample. To stop bots, submission finishes through GitHub verification — no account details are published by LeadsGuild.</p><p><b>Your information stays private:</b> we do not share nor sell your information with anyone.</p>
+<form id="f">
+<label>Your name<input required name="name" autocomplete="name"></label>
+<label>Company<input required name="company" autocomplete="organization"></label>
+<label>Email<input required type="email" name="email" autocomplete="email"></label>
+<label>Phone<input name="phone" autocomplete="tel"></label>
+<label>County / city / state you want<input required name="market" placeholder="Example: Kings County, Brooklyn, NY"></label>
+<label>What do you buy?<textarea name="notes" rows="3" placeholder="Single-family, apartments, land, price range..."></textarea></label>
+<label>Verification: what is <span id="q"></span>?<input required id="a" inputmode="numeric"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<button type="submit">Free Sample!</button></form>
+<p class="note"><a href="index.html">← Back to LeadsGuild</a></p></main>
+<script>
+const x=Math.floor(Math.random()*8)+2,y=Math.floor(Math.random()*8)+2;document.getElementById('q').textContent=x+' + '+y;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);
+if(d.get('website'))return alert('Verification failed.');
+if(Number(document.getElementById('a').value)!==x+y)return alert('Please answer the verification question.');
+const body=['Free sample request','','Name: '+d.get('name'),'Company: '+d.get('company'),'Email: '+d.get('email'),'Phone: '+(d.get('phone')||''),'Market: '+d.get('market'),'Buying criteria: '+(d.get('notes')||'')].join('\n');
+location.href='https://github.com/MasterJosephs/MauMau.github.io/issues/new?title='+encodeURIComponent('Free sample request — '+d.get('market'))+'&body='+encodeURIComponent(body);});
+</script></body></html>
